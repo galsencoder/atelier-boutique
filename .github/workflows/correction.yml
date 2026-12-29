@@ -12,7 +12,7 @@ jobs:
   correction:
     name: Toutes les étapes
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:

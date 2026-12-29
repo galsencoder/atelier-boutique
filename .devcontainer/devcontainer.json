@@ -1,19 +1,30 @@
 {
-  "name": "Galsen Code : la boutique",
+  "name": "Galsen Code : La boutique",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
-  "forwardPorts": [4321],
+  "forwardPorts": [
+    4321
+  ],
   "portsAttributes": {
-    "4321": { "label": "Atelier", "onAutoForward": "openPreview" }
+    "4321": {
+      "label": "Atelier",
+      "onAutoForward": "openPreview"
+    }
   },
-  "otherPortsAttributes": { "onAutoForward": "silent" },
-  // L'atelier démarre tout seul à chaque ouverture. Aucun paquet à installer.
-  "postAttachCommand": { "atelier": "npm start" },
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
+  },
+  "postAttachCommand": {
+    "atelier": "npm start"
+  },
   "customizations": {
-    "codespaces": { "openFiles": ["boutique/panier.js"] },
+    "codespaces": {
+      "openFiles": [
+        "boutique/panier.js"
+      ]
+    },
     "vscode": {
       "settings": {
         "files.autoSave": "off",
-        // Pas d'assistant IA ici : l'élève cherche par lui-même, et la place va à l'atelier.
         "chat.disableAIFeatures": true,
         "workbench.secondarySideBar.defaultVisibility": "hidden",
         "git.openRepositoryInParentFolders": "never",

@@ -1,8 +1,8 @@
-# La boutique : votre première mission
+# La boutique
 
 Vous rejoignez l'équipe de **Teranga Tissus**, une boutique en ligne de Dakar. Le panier se trompe, la gérante change d'avis, une collègue travaille au même endroit que vous. À vous de livrer.
 
-Vous utilisez les outils d'un vrai développeur : VS Code, Git, GitHub et une correction automatique.
+Vous utilisez les outils des professionnels : VS Code, Git, GitHub et une correction automatique.
 
 **Durée :** environ 2 heures, en une ou plusieurs fois.
 **Avant de commencer :** connaître un peu JavaScript (fonctions, conditions, boucles). Git est expliqué au fur et à mesure.
@@ -20,7 +20,7 @@ L'atelier ne s'affiche pas ? Ouvrez l'onglet **Ports** de VS Code, puis cliquez 
 
 ## Commencer sur son ordinateur
 
-Cette façon consomme moins d'Internet. Il faut [Node.js](https://nodejs.org) 20 ou plus récent, [Git](https://git-scm.com) et [VS Code](https://code.visualstudio.com).
+Cette façon consomme moins d'Internet. Il faut [Node.js](https://nodejs.org) 22.13 ou plus récent, [Git](https://git-scm.com) et [VS Code](https://code.visualstudio.com).
 
 1. Créez votre copie, comme à l'étape 2 ci-dessus.
 2. Téléchargez-la avec `git clone`, puis ouvrez le dossier dans VS Code.
@@ -29,7 +29,7 @@ Cette façon consomme moins d'Internet. Il faut [Node.js](https://nodejs.org) 20
 ## Comment ça marche
 
 - Chaque étape commence par un message de l'équipe.
-- À chaque enregistrement, avec Ctrl + S, votre code est corrigé et la boutique se met à jour.
+- À chaque enregistrement, avec Ctrl + S, votre travail est corrigé et la page se met à jour.
 - Une étape réussie ouvre la suivante.
 - `npm run verifier` donne la même correction dans le terminal.
 

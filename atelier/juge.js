@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { enConflit, RACINE } from "./depot.js";
 import { ETAPES } from "./etapes.js";
+import { MISSION } from "./mission.js";
 
 async function juger(etape) {
   const controles = [];
@@ -32,16 +33,24 @@ async function juger(etape) {
   return controles;
 }
 
-const CONFLIT = ETAPES.findIndex(({ id }) => id === "conflit");
+const conflit = enConflit();
 let bilan;
-if (enConflit()) {
+if (conflit) {
   // Pendant un conflit, les fichiers ne se lancent pas : on juge directement cette étape.
-  bilan = { index: CONFLIT, controles: await juger(ETAPES[CONFLIT]) };
+  const index = ETAPES.findIndex(({ id }) => id === "conflit");
+  bilan = { index, controles: await juger(ETAPES[index]) };
 } else {
   for (const [index, etape] of ETAPES.entries()) {
     bilan = { index, controles: await juger(etape) };
     if (bilan.controles.some(({ reussi }) => !reussi)) break;
     bilan = { index: index + 1, controles: [] };
+  }
+}
+if (MISSION.direct.fonction) {
+  try {
+    bilan.direct = await (await import("./direct.js")).direct(bilan.index);
+  } catch (erreur) {
+    bilan.direct = [{ titre: "Votre code ne se lance pas", texte: erreur.message }];
   }
 }
 process.send(bilan, () => process.exit(0));

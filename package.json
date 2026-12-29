@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Galsen Code : votre première mission dans l'équipe d'une boutique en ligne.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node atelier/serveur.js",
     "verifier": "node atelier/verifier.js"

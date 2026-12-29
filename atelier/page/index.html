@@ -13,7 +13,7 @@
   </header>
   <nav id="onglets" aria-label="Affichage">
     <button type="button" data-vue="mission" aria-pressed="true">Mission</button>
-    <button type="button" data-vue="boutique" aria-pressed="false">Boutique en direct</button>
+    <button type="button" data-vue="direct" aria-pressed="false">En direct</button>
   </nav>
   <div id="cadre" data-vue="mission">
     <main>
@@ -21,9 +21,9 @@
       <p id="annonce" hidden></p>
       <article id="mission"></article>
     </main>
-    <aside aria-label="La boutique en direct">
-      <p class="titre-direct">La boutique en direct</p>
-      <iframe id="boutique" src="/boutique/" title="La boutique"></iframe>
+    <aside aria-labelledby="titre-direct">
+      <p id="titre-direct"></p>
+      <div id="direct"></div>
     </aside>
   </div>
   <script type="module" src="app.js"></script>

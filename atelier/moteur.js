@@ -1,16 +1,15 @@
 import { fork } from "node:child_process";
 import { join } from "node:path";
 import { BRANCHE, adresseGitHub, RACINE } from "./depot.js";
-import { preparerAwa } from "./collegue.js";
 import { ETAPES } from "./etapes.js";
+import { MISSION } from "./mission.js";
 
-const DELAI = 10000;
-const CONFLIT = ETAPES.findIndex(({ id }) => id === "conflit");
+const DELAI = MISSION.delai ?? 10000;
 
-/** Rend { index, controles, console, fini }. `index` est la première étape qui ne passe pas. */
+/** Rend { index, controles, console, direct, fini }. `index` est la première étape qui ne passe pas. */
 export async function verifier() {
   const bilan = await new Promise((rendre) => {
-    const enfant = fork(join(RACINE, "atelier/juge.js"), { cwd: RACINE, silent: true });
+    const enfant = fork(join(RACINE, "atelier/juge.js"), { cwd: RACINE, silent: true, execArgv: ["--disable-warning=ExperimentalWarning"] });
     let resultat = null;
     let sortie = "";
     let arrete = false;
@@ -25,7 +24,8 @@ export async function verifier() {
       rendre({ ...(resultat ?? { index: null, controles: [{ titre: "Le code se lance", reussi: false, message }] }), console: sortie.slice(0, 4000) });
     });
   });
-  if (bilan.index === CONFLIT) preparerAwa();
+  // Une étape peut préparer quelque chose avant de commencer, comme le travail d'une collègue.
+  await ETAPES[bilan.index]?.preparer?.();
   const adresse = adresseGitHub();
   return { ...bilan, fini: bilan.index === ETAPES.length, depot: adresse, pull: adresse && `${adresse}/compare/main...${BRANCHE}?expand=1`, actions: adresse && `${adresse}/actions` };
 }

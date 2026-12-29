@@ -2,7 +2,10 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { AWA, existe, git, travailAwaFusionne } from "./depot.js";
+import { existe, git } from "./depot.js";
+
+export const AWA = { branche: "awa/retrait", nom: "Awa Ndiaye", email: "awa@equipe.invalid" };
+export const travailAwaFusionne = () => (git(["log", "--format=%ae", "HEAD"]) ?? "").split("\n").includes(AWA.email);
 
 const FICHIER = "boutique/reglages.js";
 const LIGNE = "  livraison: 1500,\n";

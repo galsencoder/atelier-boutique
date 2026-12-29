@@ -18,7 +18,34 @@ const riche = (texte) =>
   texte.replace(/(\d) (?=\d{3}|F\b)/g, "$1\u00a0").replace(/ (?=[:!?»+])/g, "\u00a0").split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((m) => (m.startsWith("`") ? el("code", { textContent: m.slice(1, -1) }) : m.startsWith("**") ? el("strong", { textContent: m.slice(2, -2) }) : m));
 
 $("logo").innerHTML = LOGO;
-const etapes = await (await fetch("/etapes")).json();
+const { etapes, mission } = await (await fetch("/etapes")).json();
+document.title = `${mission.nom} : atelier Galsen Code`;
+$("titre-direct").textContent = mission.direct.titre;
+if (mission.direct.page) $("direct").append(el("iframe", { src: "/direct/", title: mission.direct.titre }));
+
+const LIGNES_MAX = 30;
+/** Un bloc : { titre, texte } ou { titre, colonnes, lignes }. */
+function blocDirect({ titre, texte, note, colonnes, lignes }) {
+  // Une colonne de nombres s'aligne à droite, titre et cases vides compris.
+  const nombres = (colonnes ?? []).map((_, i) => lignes.some((l) => typeof l[i] === "number"));
+  const aligner = (case_, i) => {
+    case_.classList.toggle("nombre", nombres[i]);
+    return case_;
+  };
+  const cellule = (valeur) => {
+    if (valeur === null) return el("td", { className: "vide", textContent: "NULL" });
+    return el("td", { textContent: typeof valeur === "number" ? valeur.toLocaleString("fr-FR") : String(valeur) });
+  };
+  return el("section", { className: "bloc" },
+    el("h2", { textContent: titre }),
+    note && el("p", { textContent: note }),
+    texte && el("pre", { textContent: texte }),
+    lignes && el("div", { className: "tableau", tabIndex: 0 }, el("table", {},
+      el("thead", {}, el("tr", {}, ...colonnes.map((c, i) => aligner(el("th", { textContent: c }), i)))),
+      el("tbody", {}, ...lignes.slice(0, LIGNES_MAX).map((l) => el("tr", {}, ...l.map((valeur, i) => aligner(cellule(valeur), i))))))),
+    lignes && el("p", { textContent: lignes.length > LIGNES_MAX ? `${LIGNES_MAX} lignes affichées sur ${lignes.length}` : lignes.length ? "" : "Aucune ligne" }));
+}
+
 let bilan = null;
 let choisie = null; // étape relue par l'élève, sinon l'étape en cours
 let plusLoin = null;
@@ -96,8 +123,8 @@ function dessinerFin() {
     ...[
       el("h1", { textContent: "Mission réussie" }),
       el("div", { className: "message" },
-        el("p", { className: "auteur" }, el("b", { textContent: "Moussa" }), el("span", { textContent: "Chef de projet" })),
-        el("p", { textContent: "Le panier compte juste, la livraison suit les nouvelles règles et le travail d'Awa est intégré. Fatou vous remercie." }),
+        el("p", { className: "auteur" }, el("b", { textContent: mission.fin.qui.nom }), el("span", { textContent: mission.fin.qui.role })),
+        el("p", {}, ...riche(mission.fin.message)),
         el("p", { textContent: "Dernière habitude d'équipe : ouvrez une pull request. Expliquez en trois lignes le problème, votre solution et comment la vérifier." })),
       bilan.pull && el("a", { className: "action forte", href: bilan.pull, target: "_blank", rel: "noopener", textContent: "Ouvrir la pull request" }),
       bilan.actions && el("a", { className: "action", href: bilan.actions, target: "_blank", rel: "noopener", textContent: "Voir la correction sur GitHub" }),
@@ -142,9 +169,10 @@ suivi.onmessage = ({ data }) => {
     annoncer(avant, bilan.index);
     plusLoin = bilan.index;
   }
+  if (bilan.direct) $("direct").replaceChildren(...bilan.direct.map(blocDirect));
   dessiner();
   if (avant !== null && bilan.index > avant) for (const zone of [document.scrollingElement, document.querySelector("main")]) zone.scrollTop = 0;
-  if (avant !== null) $("boutique").contentWindow.location.reload();
+  if (avant !== null && mission.direct.page) $("direct").firstChild.contentWindow.location.reload();
 };
 suivi.onerror = () => { $("etat").textContent = "L'atelier est arrêté. Relancez-le dans le terminal : npm start"; };
 

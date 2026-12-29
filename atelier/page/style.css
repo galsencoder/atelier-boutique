@@ -22,9 +22,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #cadre { flex: 1; display: grid; }
 main { padding: 20px; max-width: 760px; width: 100%; margin: 0 auto; min-width: 0; }
 aside { display: flex; flex-direction: column; min-width: 0; }
-.titre-direct { display: none; padding: 10px 20px; font-size: 14px; color: var(--doux); border-bottom: 1px solid var(--trait); }
+#titre-direct { display: none; padding: 10px 20px; font-size: 14px; color: var(--doux); border-bottom: 1px solid var(--trait); }
+#direct { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.bloc { padding: 20px; min-width: 0; }
+.bloc + .bloc { border-top: 1px solid var(--trait); }
+.bloc h2 { margin-top: 0; }
+.bloc pre { padding: 14px; }
+.bloc > p { color: var(--doux); }
+.tableau { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--trait); white-space: nowrap; }
+th { color: var(--doux); font-weight: 600; }
+.nombre { text-align: right; }
+.vide { color: var(--doux); font-style: italic; }
 iframe { flex: 1; width: 100%; min-height: 80vh; border: 0; background: #fff; }
-#cadre[data-vue="mission"] aside, #cadre[data-vue="boutique"] main { display: none; }
+#cadre[data-vue="mission"] aside, #cadre[data-vue="direct"] main { display: none; }
 
 #etapes { list-style: none; padding: 0; display: flex; gap: 4px; margin-bottom: 20px; }
 #etapes li { flex: 1; }
@@ -75,7 +87,7 @@ pre { font: 13.5px/1.6 "JetBrains Mono", ui-monospace, Consolas, monospace; back
   #cadre main, #cadre aside { display: flex !important; flex-direction: column; overflow: auto; }
   #cadre main { padding: 28px 32px; }
   aside { border-left: 1px solid var(--trait); background: var(--carte); }
-  .titre-direct { display: block; }
+  #titre-direct { display: block; }
   iframe { min-height: 0; }
 }
 @media (max-width: 480px) { header { flex-wrap: wrap; gap: 4px 16px; } #etat { text-align: left; } main { padding: 16px; } }

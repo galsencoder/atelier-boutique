@@ -1,5 +1,7 @@
 // Les huit étapes de la mission. `verifier` reçoit l'outil `o` : o.controle(titre, fonction).
-import { AWA, BRANCHE, branche, enConflit, existe, contient, fusionEnCours, git, missionFusionnee, surGitHub, travailAwaFusionne } from "./depot.js";
+import { AWA, travailAwaFusionne, preparerAwa } from "./collegue.js";
+import { enConflit, fusionEnCours } from "./depot.js";
+import { enregistre, exiger, livrer, prendreTicket } from "./outils.js";
 
 const MOUSSA = { nom: "Moussa", role: "Chef de projet" };
 const FATOU = { nom: "Fatou", role: "Gérante de la boutique" };
@@ -11,49 +13,8 @@ const article = (prix, quantite, nom = "Tissu") => ({ nom, prix, quantite });
 const montant = (recu, attendu, cas) => {
   if (recu !== attendu) throw new Error(`${cas} : attendu ${f(attendu)}, reçu ${f(recu)}.`);
 };
-const exiger = (vrai, message) => {
-  if (!vrai) throw new Error(message);
-};
-
-const VAGUES = /^(update|maj|modif\w*|test|fix|corrections?|wip|commit|ok|changes?|changements?)\W*$/i;
-/** Les messages des commits de l'élève qui touchent un fichier. */
-const commits = (fichier) =>
-  (git(["log", "--no-merges", "--min-parents=1", "--format=%ae%x09%s", "HEAD", "--", fichier]) ?? "")
-    .split("\n")
-    .filter((ligne) => ligne && !ligne.startsWith(AWA.email))
-    .map((ligne) => ligne.split("\t").slice(1).join("\t"));
-const enregistre = (o, fichier, exemple) =>
-  o.controle(`${fichier} est enregistré dans un commit, avec un message clair`, () => {
-    const messages = commits(fichier);
-    exiger(messages.length, `Aucun commit ne contient encore votre changement de ${fichier}.`);
-    exiger(
-      messages.some((m) => m.length >= 12 && !VAGUES.test(m)),
-      `Le message « ${messages[0]} » ne dit pas ce qui change. Essayez : git commit --amend -m "${exemple}"`,
-    );
-  });
-
 export const ETAPES = [
-  {
-    id: "branche",
-    titre: "Prendre le ticket",
-    competence: "Créer une branche Git",
-    qui: MOUSSA,
-    message: [
-      "Bienvenue dans l'équipe ! Une cliente a payé trop peu ce matin : le panier se trompe. Je vous confie ce ticket.",
-      "Ici, personne ne travaille directement sur `main`, la version que voient les clients. Créez d'abord votre branche.",
-    ],
-    taches: ["Dans le panneau Terminal, cliquez sur `bash`. S'il n'y est pas, ouvrez un second terminal avec le bouton +.", "Tapez la commande, puis Entrée."],
-    commande: `git switch -c ${BRANCHE}`,
-    aide: [
-      "Une branche est votre copie de travail. Les clients ne voient rien tant qu'elle n'est pas fusionnée.",
-      `Vous avez choisi un autre nom ? Renommez la branche : git branch -m ${BRANCHE}`,
-    ],
-    verifier: (o) =>
-      o.controle(`Vous êtes sur la branche ${BRANCHE}`, () => {
-        const ici = branche();
-        exiger(ici === BRANCHE || missionFusionnee(), ici ? `Vous êtes sur « ${ici} ».` : "Git ne trouve pas de branche ici.");
-      }),
-  },
+  prendreTicket(MOUSSA, ["Bienvenue dans l'équipe ! Une cliente a payé trop peu ce matin : le panier se trompe. Je vous confie ce ticket."]),
   {
     id: "quantite",
     titre: "Corriger le total",
@@ -201,6 +162,7 @@ export const ETAPES = [
       "Ne gardez qu'une seule ligne `livraison`, la vôtre, puis la ligne `retrait` d'Awa en dessous.",
       "Vous êtes perdu ? git merge --abort revient à l'état d'avant.",
     ],
+    preparer: preparerAwa,
     async verifier(o) {
       o.controle("La branche d'Awa est arrivée chez vous", () => exiger(travailAwaFusionne() || fusionEnCours(), "La fusion n'est pas encore lancée."));
       const marques = o.controle("Il ne reste aucune marque de conflit", () => exiger(!enConflit(), "Il reste des lignes <<<<<<<, ======= ou >>>>>>> dans un fichier."));
@@ -212,28 +174,5 @@ export const ETAPES = [
       o.controle("La fusion est terminée par un commit", () => exiger(travailAwaFusionne() && !fusionEnCours(), "Il manque git add, puis git commit."));
     },
   },
-  {
-    id: "envoi",
-    titre: "Livrer",
-    competence: "Livrer son travail sur GitHub",
-    qui: MOUSSA,
-    message: ["Tout est corrigé et vous avez même intégré le travail d'Awa. Il ne reste qu'à l'envoyer sur GitHub.", "Là-bas, toutes les vérifications seront refaites sur une machine neuve. C'est ce que font les entreprises avant chaque mise en ligne."],
-    taches: ["Envoyez votre branche."],
-    commande: `git push -u origin ${BRANCHE}`,
-    aide: [
-      "Il reste un fichier non enregistré ? git status le montre. Faites un commit, puis envoyez.",
-      "GitHub refuse ? Vérifiez que vous travaillez bien dans votre copie du projet, pas dans l'original.",
-    ],
-    verifier(o) {
-      o.controle("Tout est enregistré dans un commit", () => {
-        const reste = git(["status", "--porcelain", "--", "boutique"]);
-        exiger(!reste, `Pas encore enregistré : ${(reste ?? "").split("\n").map((l) => l.trim().split(/\s+/).pop()).join(", ")}.`);
-      });
-      o.controle("Votre branche est sur GitHub, à jour", () => {
-        if (surGitHub || missionFusionnee()) return;
-        exiger(existe(`origin/${BRANCHE}`), "La branche n'a pas encore été envoyée.");
-        exiger(contient(`origin/${BRANCHE}`, "HEAD"), "Vos derniers commits ne sont pas encore envoyés.");
-      });
-    },
-  },
+  livrer(MOUSSA, ["Tout est corrigé et vous avez même intégré le travail d'Awa. Il ne reste qu'à l'envoyer sur GitHub."]),
 ];
