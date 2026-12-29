@@ -27,5 +27,5 @@ export async function verifier() {
   });
   if (bilan.index === CONFLIT) preparerAwa();
   const adresse = adresseGitHub();
-  return { ...bilan, fini: bilan.index === ETAPES.length, pull: adresse && `${adresse}/compare/main...${BRANCHE}?expand=1`, actions: adresse && `${adresse}/actions` };
+  return { ...bilan, fini: bilan.index === ETAPES.length, depot: adresse, pull: adresse && `${adresse}/compare/main...${BRANCHE}?expand=1`, actions: adresse && `${adresse}/actions` };
 }
