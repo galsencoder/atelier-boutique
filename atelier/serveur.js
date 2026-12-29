@@ -59,7 +59,7 @@ serveur.on("error", (erreur) => {
 });
 
 serveur.listen(PORT, "127.0.0.1", () => {
-  console.log(`\nL'atelier est ouvert : http://localhost:${PORT}\nGardez ce terminal ouvert et tapez vos commandes dans un second terminal (bouton +).\n`);
+  console.log(`\nL'atelier est ouvert : http://localhost:${PORT}\nGardez ce terminal ouvert et tapez vos commandes dans un autre terminal : « bash » à droite, ou le bouton +.\n`);
   // Regarder les dates des fichiers marche partout, y compris dans un conteneur.
   const etat = empreinte();
   let avant = etat();

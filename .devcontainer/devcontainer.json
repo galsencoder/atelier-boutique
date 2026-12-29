@@ -13,6 +13,9 @@
     "vscode": {
       "settings": {
         "files.autoSave": "off",
+        // Pas d'assistant IA ici : l'élève cherche par lui-même, et la place va à l'atelier.
+        "chat.disableAIFeatures": true,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
         "git.openRepositoryInParentFolders": "never",
         "workbench.startupEditor": "none"
       }

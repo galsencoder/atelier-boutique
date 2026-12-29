@@ -45,9 +45,9 @@ function blocCommande(texte) {
       await navigator.clipboard.writeText(texte);
       bouton.textContent = "Copié";
     } catch {
-      // L'aperçu de VS Code peut interdire la copie : on sélectionne le texte.
+      // L'aperçu de VS Code interdit cette façon de copier : on passe par la sélection.
       getSelection().selectAllChildren(bouton.previousSibling);
-      bouton.textContent = "Ctrl + C";
+      bouton.textContent = document.execCommand("copy") ? "Copié" : "Ctrl + C";
     }
     setTimeout(() => { bouton.textContent = "Copier"; }, 2500);
   };
@@ -140,6 +140,7 @@ suivi.onmessage = ({ data }) => {
     plusLoin = bilan.index;
   }
   dessiner();
+  if (avant !== null && bilan.index > avant) for (const zone of [document.scrollingElement, document.querySelector("main")]) zone.scrollTop = 0;
   if (avant !== null) $("boutique").contentWindow.location.reload();
 };
 suivi.onerror = () => { $("etat").textContent = "L'atelier est arrêté. Relancez-le dans le terminal : npm start"; };

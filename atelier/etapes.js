@@ -42,7 +42,7 @@ export const ETAPES = [
       "Bienvenue dans l'équipe ! Une cliente a payé trop peu ce matin : le panier se trompe. Je vous confie ce ticket.",
       "Ici, personne ne travaille directement sur `main`, la version que voient les clients. Créez d'abord votre branche.",
     ],
-    taches: ["Ouvrez un second terminal : bouton + du panneau Terminal.", "Tapez la commande, puis Entrée."],
+    taches: ["Dans le panneau Terminal, cliquez sur `bash`. S'il n'y est pas, ouvrez un second terminal avec le bouton +.", "Tapez la commande, puis Entrée."],
     commande: `git switch -c ${BRANCHE}`,
     aide: [
       "Une branche est votre copie de travail. Les clients ne voient rien tant qu'elle n'est pas fusionnée.",
