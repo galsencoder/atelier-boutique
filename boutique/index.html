@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teranga Tissus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="nom">Teranga Tissus</h1>
+    <p>Tissus et tenues, Dakar</p>
+  </header>
+
+  <main>
+    <section aria-label="Articles">
+      <ul id="articles"></ul>
+    </section>
+
+    <section class="ticket" aria-label="Votre panier">
+      <h2>Votre panier</h2>
+      <label>Livraison
+        <select id="zone">
+          <option value="dakar">Dakar</option>
+          <option value="regions">Autres régions</option>
+        </select>
+      </label>
+      <label>Code promo
+        <input id="code" autocomplete="off" placeholder="BIENVENUE">
+      </label>
+      <dl>
+        <div><dt>Articles</dt><dd id="sous-total"></dd></div>
+        <div><dt>Réduction</dt><dd id="reduction"></dd></div>
+        <div><dt>Livraison</dt><dd id="livraison"></dd></div>
+        <div class="total"><dt>À payer</dt><dd id="total"></dd></div>
+      </dl>
+      <p id="retrait" hidden></p>
+    </section>
+  </main>
+
+  <p id="panne" role="alert" hidden></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

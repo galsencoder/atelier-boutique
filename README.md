@@ -1,0 +1,49 @@
+# La boutique : votre première mission
+
+Vous rejoignez l'équipe de **Teranga Tissus**, une boutique en ligne de Dakar. Le panier se trompe, la gérante change d'avis, une collègue travaille au même endroit que vous. À vous de livrer.
+
+Vous utilisez les outils d'un vrai développeur : VS Code, Git, GitHub et une correction automatique.
+
+**Durée :** environ 2 heures, en une ou plusieurs fois.
+**Avant de commencer :** connaître un peu JavaScript (fonctions, conditions, boucles). Git est expliqué au fur et à mesure.
+
+## Commencer dans le navigateur
+
+1. Créez un compte gratuit sur [GitHub](https://github.com/signup).
+2. En haut de cette page, cliquez sur **Use this template**, puis **Create a new repository**. Choisissez **Public**. Vous avez maintenant votre propre copie.
+3. Dans votre copie : bouton **Code**, onglet **Codespaces**, puis **Create codespace on main**.
+4. Attendez une à deux minutes. L'atelier s'ouvre à côté de votre code.
+
+L'atelier ne s'affiche pas ? Ouvrez l'onglet **Ports** de VS Code, puis cliquez sur l'adresse du port 4321.
+
+## Commencer sur son ordinateur
+
+Cette façon consomme moins d'Internet. Il faut [Node.js](https://nodejs.org) 20 ou plus récent, [Git](https://git-scm.com) et [VS Code](https://code.visualstudio.com).
+
+1. Créez votre copie, comme à l'étape 2 ci-dessus.
+2. Téléchargez-la avec `git clone`, puis ouvrez le dossier dans VS Code.
+3. Dans le terminal, tapez `npm start` et ouvrez http://localhost:4321.
+
+## Comment ça marche
+
+- Chaque étape commence par un message de l'équipe.
+- À chaque enregistrement, avec Ctrl + S, votre code est corrigé et la boutique se met à jour.
+- Une étape réussie ouvre la suivante.
+- `npm run verifier` donne la même correction dans le terminal.
+
+## Garder ses heures gratuites
+
+GitHub offre un nombre d'heures Codespaces limité chaque mois.
+
+- Après chaque séance, ouvrez [github.com/codespaces](https://github.com/codespaces) et choisissez **Stop codespace**.
+- Pour continuer plus tard, reprenez le même codespace dans cette liste.
+- N'ajoutez pas de carte bancaire : quand les heures sont finies, tout s'arrête sans rien vous coûter.
+
+## Les dossiers
+
+| Dossier | Contenu |
+|---|---|
+| `boutique/` | Le site. C'est ici que vous travaillez. |
+| `atelier/` | Les étapes et la correction. Ne le modifiez pas. |
+
+Une mission de [Galsen Code](https://galsencode.com).

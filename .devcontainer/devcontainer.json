@@ -1,0 +1,21 @@
+{
+  "name": "Galsen Code : la boutique",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Atelier", "onAutoForward": "openPreview" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+  // L'atelier démarre tout seul à chaque ouverture. Aucun paquet à installer.
+  "postAttachCommand": { "atelier": "npm start" },
+  "customizations": {
+    "codespaces": { "openFiles": ["boutique/panier.js"] },
+    "vscode": {
+      "settings": {
+        "files.autoSave": "off",
+        "git.openRepositoryInParentFolders": "never",
+        "workbench.startupEditor": "none"
+      }
+    }
+  }
+}
